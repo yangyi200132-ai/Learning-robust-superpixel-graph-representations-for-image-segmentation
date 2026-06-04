@@ -1,0 +1,109 @@
+
+
+data :
+  
+  pickle_dir : '/root/autodl-tmp/uav/SuperpixelGCN-Segmentation-main/outpickle/feat'
+
+  
+  # tag,sage,gin,
+  pickle_name : 'uav_train_v2_featK512_merged.pickle'
+  val_pickle_name : 'uav_train_v2_featK512_merged.pickle'
+  # tag,sage,gin
+
+
+
+  # graphtransformer
+  # pickle_name : 'uav_train_v2_featK512_merged_spd.pickle'
+  # val_pickle_name : 'uav_train_v2_featK512_merged_spd.pickle'
+  # graphtransformer
+
+#/root/autodl-tmp/uav/SuperpixelGCN-Segmentation-main/SGNN/train.py
+  shuffle : True
+  val_holdout_frac : 0.15
+  result_dir : 'checkpoints-yourmodel'
+
+training :
+  gpu :
+    use : True
+    id : 0
+
+  seed : 42
+  epochs : 400
+  weight_decay : 0.0001
+  n_classes : 8 # uav : 8 ,isic :2,
+  patience : 50
+  init_lr : 0.002 # init_lr =0.002 for tag 
+  
+  #init_lr =0.0001 for graphtransformer 
+
+
+  optim : 'Adam'
+  batch_size : 4
+  eval_interval : 70
+  save_best_epoch_pth : True
+
+learning_rate :
+  scheduler : True
+  lr_scheduler : 'cosine'
+  eta_min : 0.00001
+  T_max : 300 # cosine option
+  gamma : 0.1 # step option
+  milsestone : [40,60,150] # step option
+
+#
+test :
+  test_pickle_name : 'uav_val_sfcn.pickle'
+  # test_bin_name: 'uav_train.bin'
+  test_bin_name: 'uav_train_v2_no_feat.bin'
+  # train_id : '1650239833'
+  train_id: '1768917593'
+  # ckpt_file : 'epoch_164_ckpt.pth'
+  ckpt_dir: checkpoints
+  ckpt_file : 'final.pth'
+  save_result_dir : 'results'
+
+# sampler options
+sampler :
+  sampler_true : False
+  sampler_neighbor : [6,6,5,4,3,2,1,1,1,1]
+  sampler_weight : [0.01, 0.011, 0.0110, 0.1316, 0.012, 0.0145, 1.9920, 0.0995]
+
+# wandb options
+wandb : False
+# wandb : True
+wandb_proj_name : 'SGNN'
+
+test_mode : False
+
+# model optionss
+in_dim : 5
+loss : 'splce' # ce, wce, spl, tvs, splmse
+in_feat_dropout : 0.3
+dropout : 0.3
+dgl_builtin : True
+# if dgl_builtin is False, sage_aggregator is matter
+sage_aggregator : 'mean' # 'mean'
+
+multi_scale_mode :
+  use_multi_scale : False
+  layer_scale_1 : 2
+  layer_scale_2 : 4
+  layer_scale_3 : 8
+
+
+
+conv_type : 'tag'   #  your gnn
+#conv_type : 'graphtransformer'
+#conv_type : 'sage'
+# conv_type : 'gin'
+batch_norm : True
+residual : True
+readout : 0.5
+hidden_dim : 256
+out_dim : 256
+Layer : 6 #Layer=6 for tag ;Layer=4 for graphtransformer
+
+tag_kernal : 4
+appnp_rate : 0.1
+
+#/root/autodl-tmp/uav/SuperpixelGCN-Segmentation-main/SGNN/train.py
