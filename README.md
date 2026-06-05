@@ -10,7 +10,7 @@
 
 The overall architecture of the proposed superpixel graph representation framework is shown below.
 
-![Architecture](./figures/architecture.png)
+![Architecture](./figures/all.png)
 
 
 
