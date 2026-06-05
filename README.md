@@ -61,7 +61,7 @@ Users can also train their own SpixelFCN weights according to their specific tas
 
 In the training and inference code for ISIC and UAVid, we use the SpixelFCN weights trained on ISIC and UAVid respectively.
 
-The code also supports other superpixel generation methods, such as **SLIC** and **Waterpixel**. Users can select different superpixel generation methods in the code or configuration files according to their task requirements.
+The code also supports other superpixel generation methods, such as **SLIC** and **Waterpixel**.Users can select different superpixel generation methods in the code  uav_preprocessing_slic.py according to their task requirements.
 
 ### File tree
 
@@ -121,7 +121,8 @@ The corresponding ground truth label maps for the training task should be placed
 ./data/uavid/train_id/seq1/TrainId
 ```
 
-Note that the ground truth files should be label maps, and each ground truth file must have the same filename as its corresponding image. We recommend using the provided scripts `./SGNN/rename.py` to rename files in advance and `./SGNN/resize.py` to resize both images and ground truth files.
+Please note that the label files must have the same filenames as their corresponding image files. We recommend using the provided script ./SGNN/rename.py to rename the files in advance, and using ./SGNN/resize.py to resize both the images and ground truth files.
+
 
 The following files store the image indices used for training, validation, and testing:
 
@@ -196,8 +197,7 @@ and a configuration file for the UAVid dataset:
 ./yml-uav/train_uav.yaml
 ```
 
-Users can modify the corresponding configuration files according to their dataset paths, training parameters, model architecture, and superpixel settings.
-
+Users can select and modify the corresponding configuration files according to their own needs.
 ### Run Training
 
 ```bash
@@ -244,4 +244,3 @@ For the ISIC dataset, run:
 python SGNN/infer_isic.py
 ```
 
-The inference scripts will load the trained model weights and generate the corresponding semantic segmentation results for the input images.
