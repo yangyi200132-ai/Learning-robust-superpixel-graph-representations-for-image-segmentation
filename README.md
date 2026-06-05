@@ -13,7 +13,9 @@ The overall architecture of the proposed superpixel graph representation framewo
 ![Architecture](./all.png)
 
 
+The detailed architecture is shown below.
 
+![Detailed Architecture](./base.png)
 
 
 
